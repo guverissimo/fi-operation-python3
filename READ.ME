@@ -1,0 +1,78 @@
+Desafios para praticar
+1. Estruturas básicas
+
+Implemente as classes (ou estruturas, dependendo da linguagem) abaixo:
+
+Operation:
+
+operation (enum: BUY ou SELL)
+
+unitCost (number)
+
+quantity (number)
+
+Tax:
+
+tax (number)
+
+Treine:
+
+Criar construtores.
+
+Criar getters/setters.
+
+Validar entradas (ex: quantity > 0, unitCost > 0).
+
+2. Cálculo de custo total
+
+Escreva uma função que receba uma lista de Operation e retorne o valor total gasto em compras.
+Exemplo:
+
+[
+  { "operation": "buy", "unitCost": 10, "quantity": 100 },
+  { "operation": "sell", "unitCost": 15, "quantity": 50 }
+]
+
+
+👉 Resultado esperado: 1000 (apenas compras contam).
+
+3. Cálculo de lucro/prejuízo
+
+Implemente uma função que receba uma lista de operações e calcule o lucro líquido (considerando vendas - compras).
+
+Dica:
+
+Lucro bruto = soma das vendas - soma das compras
+
+Se quiser dificultar, aplique um Tax (imposto) sobre os lucros.
+
+4. FIFO de ações
+
+Esse é bem realista e aparece em challenges de fintech:
+Implemente uma função que calcule o lucro de vendas considerando FIFO (First In, First Out).
+Ou seja, se você comprou:
+
+100 ações a R$10
+
+100 ações a R$20
+E depois vendeu 150 a R$30 → você precisa calcular com base nos lotes originais.
+
+5. Taxa progressiva
+
+Implemente um cálculo de imposto progressivo:
+
+Se lucro ≤ 20.000 → isento
+
+Se lucro > 20.000 → aplica 15% sobre o valor excedente.
+
+6. Simulação completa
+
+Monte um programinha que:
+
+Receba uma lista de operações (pode ser em JSON).
+
+Calcule o lucro total.
+
+Calcule quanto de imposto deve ser pago.
+
+Retorne o resultado final formatado.

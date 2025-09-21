@@ -1,0 +1,128 @@
+[
+    {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
+        "label": "Decimal",
+        "importPath": "decimal",
+        "description": "decimal",
+        "isExtraImport": true,
+        "detail": "decimal",
+        "documentation": {}
+    },
+    {
+        "label": "Decimal",
+        "importPath": "decimal",
+        "description": "decimal",
+        "isExtraImport": true,
+        "detail": "decimal",
+        "documentation": {}
+    },
+    {
+        "label": "OperationEnum",
+        "importPath": "enums.operation_enum",
+        "description": "enums.operation_enum",
+        "isExtraImport": true,
+        "detail": "enums.operation_enum",
+        "documentation": {}
+    },
+    {
+        "label": "OperationEnum",
+        "importPath": "enums.operation_enum",
+        "description": "enums.operation_enum",
+        "isExtraImport": true,
+        "detail": "enums.operation_enum",
+        "documentation": {}
+    },
+    {
+        "label": "OperationEnum",
+        "importPath": "enums.operation_enum",
+        "description": "enums.operation_enum",
+        "isExtraImport": true,
+        "detail": "enums.operation_enum",
+        "documentation": {}
+    },
+    {
+        "label": "Operation",
+        "importPath": "models.operation",
+        "description": "models.operation",
+        "isExtraImport": true,
+        "detail": "models.operation",
+        "documentation": {}
+    },
+    {
+        "label": "Operation",
+        "importPath": "models.operation",
+        "description": "models.operation",
+        "isExtraImport": true,
+        "detail": "models.operation",
+        "documentation": {}
+    },
+    {
+        "label": "Wallet",
+        "importPath": "models.wallet",
+        "description": "models.wallet",
+        "isExtraImport": true,
+        "detail": "models.wallet",
+        "documentation": {}
+    },
+    {
+        "label": "OperationEnum",
+        "kind": 6,
+        "importPath": "enums.operation_enum",
+        "description": "enums.operation_enum",
+        "peekOfCode": "class OperationEnum(Enum):\n    \"Enums for oprations types\"\n    BUY:str     = \"buy\"\n    SELL:str    =  \"sell\"",
+        "detail": "enums.operation_enum",
+        "documentation": {}
+    },
+    {
+        "label": "Operation",
+        "kind": 6,
+        "importPath": "models.operation",
+        "description": "models.operation",
+        "peekOfCode": "class Operation:\n    def __init__(self, operation: OperationEnum, unit_cost: Decimal, quantity: int):\n        if not isinstance(operation, OperationEnum):\n            raise ValueError(\"operation must be an instance of OperationEnum\")\n        self._type = operation\n        self._unit_cost = unit_cost\n        self._quantity = quantity\n    @property\n    def type(self):\n        return self._type",
+        "detail": "models.operation",
+        "documentation": {}
+    },
+    {
+        "label": "Tax",
+        "kind": 6,
+        "importPath": "models.tax",
+        "description": "models.tax",
+        "peekOfCode": "class Tax():\n    def __init__(self, tax: float):\n        self._tax = tax",
+        "detail": "models.tax",
+        "documentation": {}
+    },
+    {
+        "label": "Wallet",
+        "kind": 6,
+        "importPath": "models.wallet",
+        "description": "models.wallet",
+        "peekOfCode": "class Wallet():\n    def __init__(self):\n        self._balance:Decimal = Decimal(\"0\")\n        self._history:list[Operation] = []\n    @property \n    def balance(self):\n        return self._balance\n    @balance.setter\n    def balance(self, value: Decimal):\n        self._balance += value",
+        "detail": "models.wallet",
+        "documentation": {}
+    },
+    {
+        "label": "op",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "op = [\n  { \"asset\": 'BTC', \"operation\": \"buy\", \"unitCost\": 10, \"quantity\": 100 },\n  { \"asset\": 'BTC', \"operation\": \"sell\", \"unitCost\": 15, \"quantity\": 50 }\n]\nwallet = Wallet()\nfor item in op:\n    operation = Operation(operation=OperationEnum(item['operation'].lower()), \n                          unit_cost=item['unitCost'], \n                          quantity=item['quantity'])\n    wallet.add_operation(operation)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "wallet",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "wallet = Wallet()\nfor item in op:\n    operation = Operation(operation=OperationEnum(item['operation'].lower()), \n                          unit_cost=item['unitCost'], \n                          quantity=item['quantity'])\n    wallet.add_operation(operation)\nprint(wallet.__str__())",
+        "detail": "main",
+        "documentation": {}
+    }
+]
