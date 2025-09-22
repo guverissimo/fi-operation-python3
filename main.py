@@ -12,8 +12,7 @@ wallet = Wallet()
 for item in op:
     operation = Operation(operation=OperationEnum(item['operation'].lower()), 
                           unit_cost=item['unitCost'], 
-                          quantity=item['quantity'])
+                          quantity=item['quantity'],)
     wallet.add_operation(operation)
-    
     
 print(wallet.__str__())

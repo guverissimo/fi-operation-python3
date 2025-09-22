@@ -8,6 +8,7 @@ class Operation:
         self._type = operation
         self._unit_cost = unit_cost
         self._quantity = quantity
+        self._tax = 10
 
     @property
     def type(self):
